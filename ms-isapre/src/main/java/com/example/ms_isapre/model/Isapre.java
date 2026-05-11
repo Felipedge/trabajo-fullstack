@@ -47,5 +47,4 @@ public class Isapre {
     
     public String getActivo() { return activo; }
     public void setActivo(String activo) { this.activo = activo; }
-    
 }
