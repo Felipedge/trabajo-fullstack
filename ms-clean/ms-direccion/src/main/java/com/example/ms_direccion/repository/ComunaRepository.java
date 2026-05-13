@@ -1,0 +1,11 @@
+package com.example.ms_direccion.repository;
+
+import com.example.ms_direccion.model.Comuna;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface ComunaRepository extends JpaRepository<Comuna, Long> {
+    List<Comuna> findByCiudadIdCiudad(Long idCiudad);
+}

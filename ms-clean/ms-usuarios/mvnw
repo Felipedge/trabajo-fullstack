@@ -1,0 +1,29 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Maven Wrapper Script — compatible Mac/Linux
+# ----------------------------------------------------------------------------
+set -e
+
+MAVEN_WRAPPER_PROPERTIES=".mvn/wrapper/maven-wrapper.properties"
+WRAPPER_JAR=".mvn/wrapper/maven-wrapper.jar"
+WRAPPER_URL="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar"
+MAVEN_DIST_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.6/apache-maven-3.9.6-bin.zip"
+
+# Download wrapper jar if missing
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "Downloading Maven Wrapper..."
+    mkdir -p ".mvn/wrapper"
+    if command -v curl > /dev/null; then
+        curl -fsSL -o "$WRAPPER_JAR" "$WRAPPER_URL"
+    elif command -v wget > /dev/null; then
+        wget -q -O "$WRAPPER_JAR" "$WRAPPER_URL"
+    else
+        echo "ERROR: neither curl nor wget is available."
+        exit 1
+    fi
+fi
+
+exec "$JAVA_HOME/bin/java" \
+    -classpath "$WRAPPER_JAR" \
+    org.apache.maven.wrapper.MavenWrapperMain \
+    "$@"
